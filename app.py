@@ -10,6 +10,14 @@ st.set_page_config(page_title="Shipped", page_icon="🚀", layout="wide")
 
 SAMPLE_FILE = "data/sample_tickets.csv"
 
+
+def has_api_key() -> bool:
+    """True when an Anthropic key is configured, so public demos start with AI off."""
+    try:
+        return bool(st.secrets.get("ANTHROPIC_API_KEY"))
+    except Exception:
+        return False
+
 CANVAS = "#15123a"
 ACCENT = "#ff6a3d"
 ACCENT_2 = "#ffd23f"
@@ -78,7 +86,7 @@ with st.sidebar:
     st.divider()
     generate_ai = st.checkbox(
         "Generate AI recap (Claude)",
-        value=True,
+        value=has_api_key(),
         help="Costs a small fraction of a cent. Needs ANTHROPIC_API_KEY in secrets.",
     )
 
@@ -90,7 +98,7 @@ else:
     df = None
 
 if df is not None:
-    st.dataframe(df, use_container_width=True, height=150)
+    st.dataframe(df, width="stretch", height=150)
     run_clicked = st.button("Wrap my sprint", type="primary")
 else:
     st.info("Upload a CSV or use the sample data to get started.")
