@@ -1,5 +1,10 @@
 # Shipped
 
+[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://shipped-sprint.streamlit.app)
+
+**Try it in your browser, nothing to install:** https://shipped-sprint.streamlit.app  
+The live demo works without an API key: tick "Use sample sprint data" and click **Wrap my sprint**. Only the AI recap is switched off there.
+
 A Rovo Agent concept for Atlassian -- turns your Jira ticket history into a
 shareable sprint recap. Spotify Wrapped energy, but for what you actually
 shipped: real stats computed from real ticket data, plus an AI-written
